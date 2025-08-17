@@ -237,3 +237,57 @@ Key questions to address:
 2025-08-08 03:09:04,296 - main - INFO - Result keys: ['modeling_plan', 'workflow_type', 'status', 'timestamp', 'problem_type']
 2025-08-08 03:09:04,297 - main - INFO - Task f8bf7580-e6f2-4bb1-9385-85ae9892bd60 completed successfully
 2025-08-08 03:09:04,298 - main - INFO - Result keys: ['modeling_plan', 'workflow_type', 'status', 'timestamp', 'problem_type']
+2025-08-17 10:20:09,456 - chains.base - INFO - Initialized DataAnalysisChain with model gpt-4o-mini
+2025-08-17 10:20:09,515 - chains.base - INFO - Initialized CodeGenerationChain with model gpt-4o-mini
+2025-08-17 10:20:09,580 - chains.base - INFO - Initialized ReportGenerationChain with model gpt-4o-mini
+2025-08-17 10:20:09,615 - chains.workflows - INFO - LLM initialized successfully using OpenAI.
+2025-08-17 10:20:09,651 - chains.base - INFO - Initialized DataAnalysisWorkflow with model gpt-4o-mini
+2025-08-17 10:20:09,685 - chains.base - INFO - Initialized ImageAnalysisWorkflow with model gpt-4o-mini
+2025-08-17 10:20:09,714 - chains.base - INFO - Initialized DataAnalysisWorkflow with model gpt-4o-mini
+2025-08-17 10:20:09,743 - chains.base - INFO - Initialized CodeGenerationWorkflow with model gpt-4o-mini
+2025-08-17 10:20:09,772 - chains.base - INFO - Initialized ExploratoryDataAnalysisWorkflow with model gpt-4o-mini
+2025-08-17 10:20:09,801 - chains.base - INFO - Initialized PredictiveModelingWorkflow with model gpt-4o-mini
+2025-08-17 10:20:09,831 - chains.base - INFO - Initialized DataVisualizationWorkflow with model gpt-4o-mini
+2025-08-17 10:20:09,860 - chains.base - INFO - Initialized WebScrapingWorkflow with model gpt-4o-mini
+2025-08-17 10:20:09,890 - chains.base - INFO - Initialized DatabaseAnalysisWorkflow with model gpt-4o-mini
+2025-08-17 10:20:09,918 - chains.base - INFO - Initialized StatisticalAnalysisWorkflow with model gpt-4o-mini
+2025-08-17 10:20:09,919 - main - INFO - AdvancedWorkflowOrchestrator initialized successfully.
+2025-08-17 10:27:38,439 - main - INFO - Starting synchronous task 85913188-c2f5-4143-8d25-117bb02c0134
+2025-08-17 10:27:38,440 - main - INFO - Processed questions.txt with 252 characters
+2025-08-17 10:27:38,440 - main - INFO - Detecting workflow type for task: Scrape IMDb Ratings for Top Movies
+Scrape the top 50 movies from:
+https://www.imdb.com/chart/top
+The...
+2025-08-17 10:27:39,517 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-08-17 10:27:39,517 - openai._base_client - INFO - Retrying request to /chat/completions in 0.449492 seconds
+2025-08-17 10:27:40,756 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-08-17 10:27:40,757 - openai._base_client - INFO - Retrying request to /chat/completions in 0.808251 seconds
+2025-08-17 10:27:43,387 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-08-17 10:27:43,391 - main - ERROR - Error in LLM workflow detection: Error code: 429 - {'error': {'message': 'You exceeded your current quota, please check your plan and billing details. For more information on this error, read the docs: https://platform.openai.com/docs/guides/error-codes/api-errors.', 'type': 'insufficient_quota', 'param': None, 'code': 'insufficient_quota'}}
+2025-08-17 10:27:43,392 - main - INFO - Detected workflow: multi_step_web_scraping
+2025-08-17 10:27:43,392 - main - INFO - Task description: Scrape IMDb Ratings for Top Movies
+Scrape the top 50 movies from:
+https://www.imdb.com/chart/top
+Then:
+Extract movie name, year, rating.
+Create a histogram of IMDb ratings.
+Answer:
+What is the average...
+2025-08-17 10:27:43,392 - main - INFO - Workflow input prepared with 7 keys
+2025-08-17 10:27:43,392 - main - INFO - Additional files: []
+2025-08-17 10:27:43,392 - main - INFO - Processing task 85913188-c2f5-4143-8d25-117bb02c0134 synchronously with workflow: multi_step_web_scraping
+2025-08-17 10:27:43,392 - main - INFO - Starting workflow execution for multi_step_web_scraping
+2025-08-17 10:27:43,393 - main - INFO - Executing workflow multi_step_web_scraping with orchestrator
+2025-08-17 10:27:43,393 - main - INFO - Available workflows: ['data_analysis', 'code_generation', 'report_generation', 'image_analysis', 'text_analysis', 'exploratory_data_analysis', 'predictive_modeling', 'data_visualization', 'web_scraping', 'multi_step_web_scraping', 'database_analysis', 'statistical_analysis']
+2025-08-17 10:27:43,394 - chains.workflows - INFO - Executing ModularWebScrapingWorkflow with enhanced format detection
+2025-08-17 10:27:46,250 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-08-17 10:27:46,251 - openai._base_client - INFO - Retrying request to /chat/completions in 0.462762 seconds
+2025-08-17 10:27:47,377 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-08-17 10:27:47,379 - openai._base_client - INFO - Retrying request to /chat/completions in 0.776590 seconds
+2025-08-17 10:27:48,515 - httpx - INFO - HTTP Request: POST https://api.openai.com/v1/chat/completions "HTTP/1.1 429 Too Many Requests"
+2025-08-17 10:27:48,600 - chains.workflows - ERROR - Error in step execution: Failed to extract data using LLM-guided strategy: No tables or structured data found
+2025-08-17 10:27:48,600 - main - INFO - Workflow multi_step_web_scraping executed successfully for task 85913188-c2f5-4143-8d25-117bb02c0134
+2025-08-17 10:27:48,600 - main - INFO - Result type: <class 'dict'>
+2025-08-17 10:27:48,600 - main - INFO - Result keys: ['error', 'workflow_type', 'status', 'timestamp', 'execution_log', 'target_url']
+2025-08-17 10:27:48,600 - main - INFO - Task 85913188-c2f5-4143-8d25-117bb02c0134 completed successfully
+2025-08-17 10:27:48,600 - main - INFO - Result keys: ['error', 'workflow_type', 'status', 'timestamp', 'execution_log', 'target_url']
